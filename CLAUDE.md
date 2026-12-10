@@ -1,6 +1,6 @@
 # CLAUDE.md – TPB-Schlagwerk-Disposition (öffentlich, GitHub Pages)
 
-Instrumentenübersicht / Schlagwerk-Planer unter https://leouli23.github.io/TPB-Schlagwerk-Disposition/ (früher „Untertitel-Studio“), eine Seite (`index.html`), in der TPB-App als Werkzeug eingebettet. Speichert nur im Gerät (localStorage `tpb_instrumente_v1`), kein Login, keine Datenbank. Sicherheitsregeln: `SICHERHEIT.md` – vor jeder Änderung lesen.
+Instrumentenübersicht / Schlagwerk-Planer unter https://thephilharmonicbrass.github.io/TPB-Schlagwerk-Disposition/ (ab dem Umzug C1 in die Organisation; bis dahin https://leouli23.github.io/TPB-Schlagwerk-Disposition/, danach dort nur noch eine Weiterleitung; früher „Untertitel-Studio“), eine Seite (`index.html`), in der TPB-App als Werkzeug eingebettet. Speichert nur im Gerät (localStorage `tpb_instrumente_v1`), kein Login, keine Datenbank. Sicherheitsregeln: `SICHERHEIT.md` – vor jeder Änderung lesen.
 
 ## Prüfung
 
