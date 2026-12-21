@@ -1,0 +1,144 @@
+/* Gestaltung der Schlagwerk-Disposition (Härtungsplan B2: als eigene Datei, kein Inline-Stil) */
+:root{
+  --ink:#1c1b18; --soft:#6e6a62; --faint:#9a958c;
+  --paper:#ffffff; --surface:#f4f2ec; --surface2:#eceae2;
+  --line:#e0dcd1; --line2:#cfc9bb;
+  --gold:#b0842f; --gold-soft:#e9dcc0;
+  --felle:#bd6a47; --metall:#4a6c88; --stab:#b0842f; --effekt:#7c5278; --rest:#7a7a7a;
+  --ok:#3f7d4e; --danger:#a8453a;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--surface);color:var(--ink);
+  font-family:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea{font-family:inherit;}
+
+/* ---------- Header ---------- */
+header{background:var(--ink);color:#f4f2ec;padding:16px 22px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:30;}
+.brand{display:flex;flex-direction:column;line-height:1.05;}
+.brand .ey{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.brand h1{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:600;margin:2px 0 0;letter-spacing:-.01em;}
+.prog-name{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.prog-name label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b8b2a6;}
+.prog-name input{background:#2a2823;border:1px solid #403d36;color:#f4f2ec;border-radius:7px;
+  padding:8px 11px;font-size:13px;min-width:230px;}
+.prog-name input:focus{outline:none;border-color:var(--gold);}
+.btn-pdf{background:var(--gold);color:#1c1b18;border:none;border-radius:8px;padding:10px 16px;
+  font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:7px;letter-spacing:.01em;}
+.btn-pdf:hover{background:#c69a3f;}
+
+/* ---------- Workspace ---------- */
+.wrap{max-width:1240px;margin:20px auto;padding:0 18px;display:grid;
+  grid-template-columns:330px 1fr;gap:18px;align-items:start;}
+
+.panel{background:var(--paper);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;}
+.panel-h{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+.panel-h h2{font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:600;margin:0;letter-spacing:.01em;}
+.panel-h .cnt{margin-left:auto;font-size:11px;color:var(--soft);background:var(--surface);
+  padding:3px 9px;border-radius:20px;font-weight:600;}
+
+/* Library */
+.lib-search{padding:11px 14px;border-bottom:1px solid var(--line);}
+.lib-search input{width:100%;border:1px solid var(--line2);border-radius:8px;padding:9px 12px;font-size:13px;background:var(--surface);}
+.lib-search input:focus{outline:none;border-color:var(--gold);background:#fff;}
+.lib-list{max-height:62vh;overflow-y:auto;}
+.lib-item{padding:10px 14px;border-bottom:1px solid #f0ede5;display:flex;align-items:center;gap:11px;
+  cursor:pointer;transition:background .12s;}
+.lib-item:hover{background:var(--surface);}
+.lib-item.on{background:#faf4e6;}
+.lib-check{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--line2);flex:none;
+  display:flex;align-items:center;justify-content:center;background:#fff;transition:all .12s;}
+.lib-item.on .lib-check{background:var(--gold);border-color:var(--gold);}
+.lib-check svg{width:12px;height:12px;stroke:#fff;display:none;}
+.lib-item.on .lib-check svg{display:block;}
+.lib-meta{min-width:0;}
+.lib-meta .t{font-size:12.5px;font-weight:600;line-height:1.25;}
+.lib-meta .s{font-size:10.5px;color:var(--faint);margin-top:1px;}
+
+/* Main column */
+.main{display:flex;flex-direction:column;gap:18px;}
+
+/* Program chips */
+.prog-empty{padding:16px;color:var(--soft);font-size:13px;}
+.chips{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:var(--surface);border:1px solid var(--line2);border-radius:20px;padding:6px 8px 6px 13px;
+  font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:8px;}
+.chip button{border:none;background:none;color:var(--faint);font-size:15px;line-height:1;padding:0 2px;}
+.chip button:hover{color:var(--danger);}
+
+/* Instrument list */
+.fam-group{border-top:1px solid var(--line);}
+.fam-h{display:flex;align-items:center;gap:9px;padding:9px 16px 7px;background:var(--surface);}
+.fam-dot{width:10px;height:10px;border-radius:3px;flex:none;}
+.fam-h .nm{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--soft);}
+.fam-h .n{margin-left:auto;font-size:10.5px;color:var(--faint);}
+
+.ins-row{display:flex;align-items:center;gap:12px;padding:9px 16px;border-bottom:1px solid #f2efe8;
+  border-left:3px solid transparent;}
+.ins-row.off{opacity:.4;}
+.ins-toggle{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line2);background:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;}
+.ins-toggle svg{width:12px;height:12px;stroke:#fff;display:none;}
+.ins-row:not(.off) .ins-toggle{background:var(--rowc,var(--gold));border-color:var(--rowc,var(--gold));}
+.ins-row:not(.off) .ins-toggle svg{display:block;}
+.ins-name{font-size:13.5px;font-weight:500;min-width:0;flex:1;}
+.ins-name .src{display:block;font-size:10px;color:var(--faint);margin-top:1px;font-weight:400;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;}
+.ins-custom-tag{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--gold-soft);background:#faf4e6;border-radius:4px;padding:1px 5px;margin-left:7px;font-weight:700;}
+.qty{display:flex;align-items:center;gap:0;border:1px solid var(--line2);border-radius:8px;overflow:hidden;flex:none;}
+.qty button{width:30px;height:30px;border:none;background:#fff;font-size:17px;color:var(--soft);line-height:1;}
+.qty button:hover{background:var(--surface);color:var(--ink);}
+.qty .v{min-width:34px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;}
+.ins-del{border:none;background:none;color:var(--faint);font-size:17px;flex:none;padding:4px;}
+.ins-del:hover{color:var(--danger);}
+
+.add-row{padding:12px 16px;display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);}
+.add-row input{flex:1;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;font-size:13px;background:var(--surface);}
+.add-row input:focus{outline:none;border-color:var(--gold);background:#fff;}
+.add-row button{border:1px dashed var(--gold);background:#faf4e6;color:var(--gold);font-weight:700;
+  border-radius:8px;padding:9px 14px;font-size:13px;white-space:nowrap;}
+.add-row button:hover{background:var(--gold);color:#fff;}
+
+/* Pauken + Basics */
+.pk-needed{margin:0;padding:11px 16px;background:#eef3f6;border-bottom:1px solid var(--line);
+  font-size:12px;color:#3a5a72;display:flex;align-items:center;gap:8px;}
+.pk-needed.none{background:var(--surface);color:var(--soft);}
+.pk-line{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid #f2efe8;}
+.pk-line input{flex:1;border:1px solid var(--line2);border-radius:7px;padding:8px 11px;font-size:13px;}
+.pk-line input:focus{outline:none;border-color:var(--gold);}
+.pk-line .grip{color:var(--faint);font-size:13px;font-weight:700;width:18px;text-align:center;}
+.pk-add{padding:11px 16px;}
+.pk-add button{border:1px dashed var(--metall);background:#eef3f6;color:var(--metall);font-weight:700;
+  border-radius:8px;padding:9px 14px;font-size:13px;}
+.pk-add button:hover{background:var(--metall);color:#fff;}
+
+.basic-row{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #f2efe8;}
+.basic-row .nm{flex:1;font-size:13.5px;font-weight:500;}
+.basic-row .nm small{display:block;font-size:10.5px;color:var(--faint);font-weight:400;}
+
+.foot-note{padding:13px 16px;font-size:11px;color:var(--soft);line-height:1.5;border-top:1px solid var(--line);}
+.reset-bar{display:flex;justify-content:flex-end;padding:10px 0 30px;}
+.reset-bar button{background:none;border:1px solid var(--line2);color:var(--soft);border-radius:8px;
+  padding:8px 14px;font-size:12px;}
+.reset-bar button:hover{border-color:var(--danger);color:var(--danger);}
+
+@media(max-width:880px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding:0 12px;}
+  .wrap > *{min-width:0;}
+  .add-row input{min-width:0;}
+  .add-row button{flex:none;white-space:nowrap;}
+  .lib-list{max-height:300px;}
+  .prog-name{width:100%;margin-left:0;}
+  .prog-name input{flex:1;min-width:0;}
+}
+
+/* Farbe je Instrumentenfamilie als Klasse statt style-Attribut (Schutzkopf B2) */
+.fam-felle{--rowc:#bd6a47;} .fam-metall{--rowc:#4a6c88;} .fam-stab{--rowc:#b0842f;}
+.fam-effekt{--rowc:#7c5278;} .fam-sonstige{--rowc:#7a7a7a;}
+.fam-dot{background:var(--rowc,var(--gold));}
+.ins-row:not(.off){border-left-color:var(--rowc,transparent);}
+.ins-platz{width:25px;flex:none;}
