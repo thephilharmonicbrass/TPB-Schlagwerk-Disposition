@@ -1,4 +1,6 @@
 # Release-Prüfung bei jedem Pull Request nach main (U-024): Gitleaks prüft Code und Git-Geschichte auf Geheimwerte.
+# Seit Härtungsplan B2 (Schutzkopf): statische Prüfung des Schutzkopfs und Browser-Prüfung aller Bedienelemente
+# (Skripte in .github/pruefung/, keine Geheimwerte nötig).
 # Bewusst "pull_request", nicht "pull_request_target"; keine Geheimwerte nötig.
 name: Release-Prüfung
 
@@ -17,8 +19,8 @@ concurrency:
 jobs:
   pruefung:
     name: Release Prüfung
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04   # fest wie im Bühnenplaner: Playwright 1.56.1 hat unter Ubuntu 26.04 kein Chromium
+    timeout-minutes: 15
     steps:
       - name: Werkzeug holen (Stand des Pull Requests)
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -43,3 +45,23 @@ jobs:
             echo "::error title=Fremder Server::index.html lädt etwas von außen; Schriften nach schrift/, Bibliotheken nach bibliothek/."
             exit 1
           fi
+
+      - name: Schutzkopf (CSP vor allen Dateien, kein Inline-Code, keine style-/on…-Attribute)
+        working-directory: werkzeug
+        run: node .github/pruefung/schutzkopf.js index.html schlagwerk.js
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Playwright und Chromium installieren
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      - name: Browser-Prüfung (Bedienung ohne Verstoß, Schutzkopf wirkt, 320–390 px, PDF)
+        working-directory: werkzeug
+        env:
+          NODE_PATH: ${{ runner.temp }}/node_modules
+        run: node .github/pruefung/schlagwerk-test.js
